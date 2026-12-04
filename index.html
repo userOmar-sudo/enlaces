@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enlaces</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #101726;
+      --surface-hover: #162035;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .prompt {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .motion-frame {
+      width: 156px;
+      height: 156px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .motion-frame canvas,
+    .motion-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin: 28px 0 16px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .count {
+      color: var(--accent-2);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+      outline: none;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      margin: 8px 0 4px;
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .card-link {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent-2);
+      word-break: break-all;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+      .motion-frame {
+        width: 100%;
+        height: 124px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="prompt">ENLACES</div>
+        <h1>Índice de Prácticas y Proyectos</h1>
+        <p class="subtitle">Acceso centralizado a despliegues web, prácticas HTML/JS y módulos educativos en GitHub Pages.</p>
+      </div>
+
+      <!-- Imagen en movimiento técnica (Canvas); también puedes usar <img src="tu-gif.gif" alt=""> -->
+      <div class="motion-frame" aria-label="Animación técnica de nodos">
+        <canvas id="sysCanvas" width="312" height="312"></canvas>
+      </div>
+    </header>
+
+    <div class="section-bar">
+      <span>// RUTAS_DISPONIBLES</span>
+      <span class="count">5 endpoints activos</span>
+    </div>
+
+    <nav class="grid" aria-label="Menú de enlaces">
+      <a class="card" href="https://useromar-sudo.github.io/Practica-Colores/" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-head">
+            <span class="badge">01 · CLASE</span>
+          </div>
+          <h2 class="card-title">Tarea en clase Colores</h2>
+          <p class="card-desc">Práctica de colores desplegada en GitHub Pages.</p>
+        </div>
+        <span class="card-link">useromar-sudo.github.io/Practica-Colores/ →</span>
+      </a>
+
+      <a class="card" href="https://useromar-sudo.github.io/Practica1-HTML/Practica1.html" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-head">
+            <span class="badge">02 · HTML</span>
+          </div>
+          <h2 class="card-title">Práctica 1 HTML</h2>
+          <p class="card-desc">Primera práctica de estructura y marcado HTML.</p>
+        </div>
+        <span class="card-link">useromar-sudo.github.io/Practica1-HTML/Practica1.html →</span>
+      </a>
+
+      <a class="card" href="https://useromar-sudo.github.io/Practica2-HTML/Practica2.html" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-head">
+            <span class="badge">03 · HTML</span>
+          </div>
+          <h2 class="card-title">Práctica 2 HTML</h2>
+          <p class="card-desc">Segunda práctica de desarrollo web en HTML.</p>
+        </div>
+        <span class="card-link">useromar-sudo.github.io/Practica2-HTML/Practica2.html →</span>
+      </a>
+
+      <a class="card" href="https://useromar-sudo.github.io/taller-javascript-vertebrados/html/Enlace.html" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-head">
+            <span class="badge">04 · JAVASCRIPT</span>
+          </div>
+          <h2 class="card-title">Taller JavaScript: Vertebrados</h2>
+          <p class="card-desc">Aplicación interactiva del taller de JavaScript.</p>
+        </div>
+        <span class="card-link">useromar-sudo.github.io/taller-javascript-vertebrados/html/Enlace.html →</span>
+      </a>
+
+      <a class="card" href="https://useromar-sudo.github.io/modulo3/index.html" target="_blank" rel="noopener noreferrer">
+        <div>
+          <div class="card-head">
+            <span class="badge">05 · WEB EDUCATIVA</span>
+          </div>
+          <h2 class="card-title">Sitio web educativo (Módulo 3)</h2>
+          <p class="card-desc">Portal educativo correspondiente al Módulo 3.</p>
+        </div>
+        <span class="card-link">useromar-sudo.github.io/modulo3/index.html →</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("sysCanvas");
+    const ctx = canvas.getContext("2d");
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const pts = Array.from({ length: 16 }, (_, idx) => ({
+      x: ((idx * 67 + 30) % (canvas.width - 24)) + 12,
+      y: ((idx * 97 + 20) % (canvas.height - 24)) + 12,
+      vx: (idx % 2 === 0 ? 1 : -1) * (0.35 + (idx % 4) * 0.14),
+      vy: (idx % 3 === 0 ? -1 : 1) * (0.3 + (idx % 3) * 0.14)
+    }));
+
+    function render() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < pts.length; i++) {
+        const p = pts[i];
+        if (!prefersReduced) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 12 || p.x > canvas.width - 12) p.vx *= -1;
+          if (p.y < 12 || p.y > canvas.height - 12) p.vy *= -1;
+        }
+
+        for (let j = i + 1; j < pts.length; j++) {
+          const q = pts[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 96) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 96) * 0.45})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.stroke();
+          }
+        }
+
+        ctx.fillStyle = i % 4 === 0 ? "#22c55e" : "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (!prefersReduced) requestAnimationFrame(render);
+    }
+
+    render();
+  </script>
+</body>
+</html>
